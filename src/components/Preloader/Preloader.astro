@@ -41,18 +41,10 @@
   import SplitType from 'split-type';
 
   /*
-   * PERFORMANCE — this was the site's biggest Core Web Vitals problem.
-   *
-   * The old timeline held a full-screen opaque overlay in front of the page for
-   * 6 seconds (bars cleared at 4.5s, wrapper at 5s, overlay at 6s), while the
-   * hero animated in at delay 6–6.5s. Nothing meaningful was painted until
-   * ~7s, so Largest Contentful Paint was ~7s against a 2.5s "good" threshold —
-   * no amount of asset optimisation could rescue the score with this in place.
-   *
-   * The intro is preserved, just at a realistic tempo: bars clear at 0.75s and
-   * the overlay is gone by ~1.2s, which is in line with the hero animation
-   * delays in MainTitle/HeaderSection. Users who prefer reduced motion, and
-   * anyone arriving at a #hash deep link, skip it entirely.
+   * Full-length intro (~6s) by request: bars clear at 4.5s, wrapper at 5s,
+   * overlay at 6s. This delays Largest Contentful Paint, so it is a deliberate
+   * trade-off of Core Web Vitals for the intro experience. Users who prefer
+   * reduced motion, and anyone arriving at a #hash deep link, skip it entirely.
    */
   const preloaderContainer = document.querySelector<HTMLElement>('.preloder-container');
   const preloaderWrapper = document.querySelector('.preloder-text-wrapper');
@@ -67,24 +59,24 @@
     const titles = gsap.utils.toArray<HTMLElement>('.preloder-container p');
     const tl = gsap.timeline({ repeat: -1 });
 
-    gsap.to(preloadInner, { delay: 0.1, duration: 0.2, opacity: 1 });
+    gsap.to(preloadInner, { delay: 0.2, opacity: 1 });
 
     // Staggering 3D effect
     titles.forEach((title) => {
       const splitTitle = new SplitType(title, { types: 'chars' });
       tl.from(
         splitTitle.chars,
-        { opacity: 0, y: 80, rotateX: -90, stagger: 0.012, duration: 0.35 },
+        { opacity: 0, y: 80, rotateX: -90, stagger: 0.02 },
         '<'
       ).to(
         splitTitle.chars,
-        { opacity: 0, y: -80, rotateX: 90, stagger: 0.008, duration: 0.3 },
-        '<0.34'
+        { opacity: 0, y: -80, rotateX: 90, stagger: 0.01 },
+        '<1'
       );
     });
 
     gsap.to(preloaderWrapper, {
-      delay: 0.85,
+      delay: 5,
       duration: 0.1,
       opacity: 0,
       height: 0,
@@ -93,15 +85,15 @@
     });
 
     gsap.to('.bar', {
-      delay: 0.55,
-      duration: 0.6,
+      delay: 4.5,
+      duration: 1.5,
       height: 0,
-      stagger: { amount: 0.3 },
+      stagger: { amount: 0.5 },
       ease: 'power4.inOut',
     });
 
     gsap.to('.preloader-overlay', {
-      delay: 1.15,
+      delay: 6,
       duration: 0.1,
       opacity: 0,
       height: 0,
