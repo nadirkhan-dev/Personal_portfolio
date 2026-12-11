@@ -59,7 +59,7 @@ const fallbackProjects: Project[] = [
     url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
     links: [
       {
-        label: 'GitHub (Private)',
+        label: 'View on GitHub',
         url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
       },
     ],
@@ -78,7 +78,7 @@ const fallbackProjects: Project[] = [
     url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
     links: [
       {
-        label: 'GitHub (Private)',
+        label: 'View on GitHub',
         url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
       },
     ],
