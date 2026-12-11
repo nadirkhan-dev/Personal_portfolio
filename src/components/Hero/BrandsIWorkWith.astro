@@ -1,41 +1,42 @@
 ---
-import { Image } from 'astro:assets';
-import AliXeeshan from '../../../public/brand_logos/alixeeshan.png';
-import HussainRehar from '../../../public/brand_logos/hussain_rehar.png';
-import Laam from '../../../public/brand_logos/laam.png';
-import Mnr from '../../../public/brand_logos/mnr.png';
-import Shamsha from '../../../public/brand_logos/shamsha.png';
-import Tkxel from '../../../public/brand_logos/tkxel.png';
-import Zuriador from '../../../public/brand_logos/zuriador.png';
-import Rei from '../../../public/brand_logos/rei.png';
-import Emerald from '../../../public/brand_logos/emerald-labs.png';
+const skills = [
+  { icon: 'vue', label: 'Vue.js' },
+  { icon: 'nuxt', label: 'Nuxt' },
+  { icon: 'react', label: 'React' },
+  { icon: 'nextjs', label: 'Next.js' },
+  { icon: 'typescript', label: 'TypeScript' },
+  { icon: 'javascript', label: 'JavaScript' },
+  { icon: 'nodejs', label: 'Node.js' },
+  { icon: 'express', label: 'Express' },
+  { icon: 'tailwind', label: 'Tailwind CSS' },
+  { icon: 'directus', label: 'Directus' },
+  { icon: 'postgresql', label: 'PostgreSQL' },
+  { icon: 'firebase', label: 'Firebase' },
+  { icon: 'vitest', label: 'Vitest' },
+  { icon: 'git', label: 'Git' },
+  { icon: 'github', label: 'GitHub' },
+];
 ---
 
-<section>
+<section aria-label="Skills and technologies">
   <article class="wrapper wrapper--vertical opacity-0">
     <div class="marquee marquee--vertical">
       <div class="marquee__group">
-        <Image src={Rei} alt="Rei blackbook" />
-        <Image src={HussainRehar} alt="hussain rehar" />
-        <Image src={Shamsha} alt="shamsha hashwani" />
-        <Image src={Mnr} alt="mnr" />
-        <Image src={Laam} alt="laam" />
-        <Image src={Tkxel} alt="tkxel" />
-        <Image src={Zuriador} alt="zuriador" />
-        <Image src={AliXeeshan} alt="ali xeeshan" />
-        <Image src={Emerald} alt="emerald labs" />
+        {skills.map((skill) => (
+          <div class="marquee__item">
+            <img src={`/tech_logos/${skill.icon}.svg`} alt="" width="32" height="32" loading="lazy" decoding="async" />
+            <span>{skill.label}</span>
+          </div>
+        ))}
       </div>
 
       <div aria-hidden="true" class="marquee__group">
-        <Image src={Rei} alt="Rei blackbook" />
-        <Image src={HussainRehar} alt="hussain rehar" />
-        <Image src={Shamsha} alt="shamsha hashwani" />
-        <Image src={Mnr} alt="mnr" />
-        <Image src={Laam} alt="laam" />
-        <Image src={Tkxel} alt="tkxel" />
-        <Image src={Zuriador} alt="zuriador" />
-        <Image src={AliXeeshan} alt="ali xeeshan" />
-        <Image src={Emerald} alt="emerald labs" />
+        {skills.map((skill) => (
+          <div class="marquee__item">
+            <img src={`/tech_logos/${skill.icon}.svg`} alt="" width="32" height="32" loading="lazy" decoding="async" />
+            <span>{skill.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   </article>
@@ -43,9 +44,8 @@ import Emerald from '../../../public/brand_logos/emerald-labs.png';
 
 <style>
   :root {
-    --size: clamp(10rem, 1rem + 40vmin, 30rem);
-    --gap: 4rem;
-    --duration: 10s;
+    --gap: 1.5rem;
+    --duration: 28s;
     --scroll-start: 0;
     --scroll-end: calc(-100% - var(--gap));
   }
@@ -57,11 +57,6 @@ import Emerald from '../../../public/brand_logos/emerald-labs.png';
     gap: var(--gap);
     width: 100%;
     min-height: 50vh;
-    font-family: system-ui, sans-serif;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--color-text);
-    background-color: var(--color-bg);
   }
 
   .marquee {
@@ -70,7 +65,7 @@ import Emerald from '../../../public/brand_logos/emerald-labs.png';
     user-select: none;
     gap: var(--gap);
     mask-image: linear-gradient(
-      var(--mask-direction, to right),
+      var(--mask-direction, to bottom),
       hsl(0 0% 0% / 0),
       hsl(0 0% 0% / 1) 20%,
       hsl(0 0% 0% / 1) 80%,
@@ -81,11 +76,29 @@ import Emerald from '../../../public/brand_logos/emerald-labs.png';
   .marquee__group {
     flex-shrink: 0;
     display: flex;
-    align-items: center;
-    justify-content: space-around;
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: var(--gap);
-    max-width: 100px;
-    animation: scroll-x var(--duration) linear infinite;
+    animation: scroll-y var(--duration) linear infinite;
+  }
+
+  .marquee__item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    white-space: nowrap;
+  }
+
+  .marquee__item img {
+    flex-shrink: 0;
+    width: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem);
+    height: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem);
+  }
+
+  .marquee__item span {
+    font-size: clamp(0.85rem, 0.75rem + 0.5vw, 1.1rem);
+    line-height: 1;
+    color: #a2a290;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -103,24 +116,6 @@ import Emerald from '../../../public/brand_logos/emerald-labs.png';
     flex-direction: column;
   }
 
-  .marquee--vertical .marquee__group {
-    animation-name: scroll-y;
-  }
-
-  .marquee--reverse .marquee__group {
-    animation-direction: reverse;
-    animation-delay: -3s;
-  }
-
-  @keyframes scroll-x {
-    from {
-      transform: translateX(var(--scroll-start));
-    }
-    to {
-      transform: translateX(var(--scroll-end));
-    }
-  }
-
   @keyframes scroll-y {
     from {
       transform: translateY(var(--scroll-start));
@@ -130,7 +125,6 @@ import Emerald from '../../../public/brand_logos/emerald-labs.png';
     }
   }
 
-  /* Parent wrapper */
   .wrapper {
     display: flex;
     flex-direction: column;
@@ -142,13 +136,6 @@ import Emerald from '../../../public/brand_logos/emerald-labs.png';
   .wrapper--vertical {
     flex-direction: row;
     height: 50vh;
-  }
-
-  @keyframes fade {
-    to {
-      opacity: 0;
-      visibility: hidden;
-    }
   }
 </style>
 
