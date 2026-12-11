@@ -56,6 +56,13 @@ const fallbackProjects: Project[] = [
     category: 'Web App',
     description:
       'HR portal for employee management, shift scheduling, attendance tracking, and approval workflows.',
+    url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
+    links: [
+      {
+        label: 'GitHub (Private)',
+        url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
+      },
+    ],
     posterImage: '/projects/hr-poster.webp',
     posterWidth: 1280,
     posterHeight: 688,
@@ -68,6 +75,13 @@ const fallbackProjects: Project[] = [
     category: 'Employee Experience',
     description:
       'Employee-facing portal to view shifts, track attendance history, and submit WFH or shift requests.',
+    url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
+    links: [
+      {
+        label: 'GitHub (Private)',
+        url: 'https://github.com/nadirkhan-dev/Smart-Attendance-Frontend',
+      },
+    ],
     posterImage: '/projects/emp-poster.webp',
     posterWidth: 1280,
     posterHeight: 687,
