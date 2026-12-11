@@ -79,11 +79,7 @@ export const SOCIALS = {
   linkedin: 'https://www.linkedin.com/in/nadirkhan-dev/',
   instagram: 'https://www.instagram.com/nadirkhan.dev',
   facebook: 'https://www.facebook.com/nadirkhan.dev',
-  stackoverflow: 'https://stackoverflow.com/users/6900808/sami',
 } as const;
-
-/** Named separately because the header and footer link to it by itself. */
-export const STACKOVERFLOW_URL = SOCIALS.stackoverflow;
 
 /** X / Twitter handle used for Twitter Card attribution. */
 export const TWITTER_HANDLE = '@noahkhan47';
@@ -94,7 +90,6 @@ export const SAME_AS: string[] = [
   SOCIALS.linkedin,
   SOCIALS.instagram,
   SOCIALS.facebook,
-  SOCIALS.stackoverflow,
   `https://x.com/${TWITTER_HANDLE.replace('@', '')}`,
 ];
 
