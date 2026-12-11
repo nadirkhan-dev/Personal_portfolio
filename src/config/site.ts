@@ -7,6 +7,17 @@
  * metadata". Change a value once and it propagates everywhere.
  */
 
+/** Month the professional career started (Jan 2025), so every "years of experience" agrees. */
+export const CAREER_START = new Date(2025, 0, 1);
+
+/** Whole years since CAREER_START, rounded to the nearest year. */
+export const YEARS_OF_EXPERIENCE = Math.max(
+  1,
+  Math.round(
+    (Date.now() - CAREER_START.getTime()) / (365.25 * 24 * 60 * 60 * 1000)
+  )
+);
+
 /** Canonical production origin. Must match `site` in astro.config.mjs. No trailing slash. */
 export const SITE_URL = 'https://nadirkhan-dev.vercel.app';
 
@@ -19,18 +30,18 @@ export const PERSON = {
   /** Alternate spellings people actually type into Google. */
   alternateName: ['Nadir Khan Developer', 'Nadir Khan Full Stack Developer'],
   jobTitle: 'Full Stack Developer',
-  email: 'noahkhan47@gmail.com',
-  image: `${SITE_URL}/nadir-hero.png`,
+  email: 'nadirkhan.swe@gmail.com',
+  image: `${SITE_URL}/nadir-hero.webp`,
   /** Used verbatim as the Person.description in JSON-LD. */
   description:
-    'Nadir Khan is a Full Stack JavaScript Developer based in Bahawalpur, Pakistan, building production web applications, e-commerce platforms and shipping systems with Vue 3, Nuxt 4, React.js, Next.js, Node.js and TypeScript.',
+    'Nadir Khan is a Full Stack Developer based in Bahawalpur, Pakistan, building production web applications with Vue 3, Nuxt 4, React.js, Next.js, Node.js and TypeScript. He owns the front end of Liberty Supply Connect, an internal enterprise ERP and shipping platform for a US commercial HVAC distributor, and also builds React Native mobile apps.',
   address: {
     locality: 'Bahawalpur',
     region: 'Punjab',
     country: 'PK',
   },
   worksFor: {
-    name: 'Algotix.ai',
+    name: 'Algotix AI',
     url: 'https://algotix.ai',
   },
   knowsAbout: [
@@ -43,9 +54,12 @@ export const PERSON = {
     'Next.js',
     'Node.js',
     'Express.js',
+    'React Native',
     'Tailwind CSS',
     'REST API Development',
     'Headless CMS',
+    'Directus',
+    'Enterprise ERP Systems',
     'Web Performance Optimization',
   ],
 } as const;

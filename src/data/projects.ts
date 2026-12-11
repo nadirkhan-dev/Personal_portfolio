@@ -29,13 +29,26 @@ const fallbackProjects: Project[] = [
     name: 'Liberty Supply Connect',
     category: 'Internal Enterprise Platform',
     description:
-      'Internal enterprise platform for Liberty Supply, a commercial HVAC parts distributor. Built with Nuxt 4, Vue 3, TypeScript, PrimeVue 4, and Pinia on a Directus CMS backend — with FedEx/UPS carrier integrations, real-time rate calculation, label generation, and embedded Looker analytics dashboards.',
-    url: 'https://libertysupply.com',
-    links: [{ label: 'Visit Website', url: 'https://libertysupply.com' }],
+      'Internal enterprise platform for Liberty Supply, a US commercial HVAC parts distributor, covering customers, suppliers, inventory, quotes, orders and shipments. I own the front-end: Nuxt 4, Vue 3 and TypeScript with PrimeVue 4 and Pinia on a Directus CMS backend, with FedEx and UPS integrated for real-time rates, labels and tracking, Square payments, SAP sync over websockets, and embedded Looker dashboards.',
+    url: 'https://libertysupply.com/',
+    links: [{ label: 'Visit Website', url: 'https://libertysupply.com/' }],
     posterImage: '/projects/liberty-connect.webp',
     posterWidth: 1280,
     posterHeight: 741,
     programmingLanguage: ['TypeScript', 'JavaScript', 'Vue', 'Nuxt'],
+  },
+  {
+    _id: 'hopdesk',
+    name: 'HopDesk',
+    category: 'Open Source Desktop App',
+    description:
+      'Open-source remote desktop app for Linux, built with Electron, TypeScript and Node.js. Two HopDesk computers connect directly with no account, server or port forwarding — a device ID and a one-time code verified with SPAKE2 — and it also drives standard RDP and VNC. Passwords live in the system keyring, certificates are pinned, and it ships as an AppImage, .deb and Flatpak.',
+    url: 'https://github.com/nadirkhan-dev/HopDesk',
+    links: [{ label: 'View on GitHub', url: 'https://github.com/nadirkhan-dev/HopDesk' }],
+    posterImage: '/projects/hopdesk.webp',
+    posterWidth: 1280,
+    posterHeight: 720,
+    programmingLanguage: ['TypeScript', 'JavaScript', 'Electron', 'Node.js'],
   },
   {
     _id: 'smart-attendance-hr',
@@ -47,18 +60,6 @@ const fallbackProjects: Project[] = [
     posterWidth: 1280,
     posterHeight: 688,
     videoUrl: '/projects/hr.mp4',
-    programmingLanguage: ['JavaScript', 'TypeScript', 'Vue'],
-  },
-  {
-    _id: 'smart-attendance-admin',
-    name: 'Smart Attendance — Admin Portal',
-    category: 'Admin Console',
-    description:
-      'Super Admin portal for onboarding organizations, managing HR users, and system-wide configuration.',
-    posterImage: '/projects/admin-poster.webp',
-    posterWidth: 1280,
-    posterHeight: 686,
-    videoUrl: '/projects/admin.mp4',
     programmingLanguage: ['JavaScript', 'TypeScript', 'Vue'],
   },
   {

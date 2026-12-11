@@ -1,9 +1,5 @@
 ---
-import { PERSON } from '../../config/site';
-
-// Computed at build time. Previously this expression was inlined three times in
-// two files; centralising it means the number can never disagree with itself.
-const yearsOfExperience = new Date().getFullYear() - 2025;
+import { PERSON, YEARS_OF_EXPERIENCE } from '../../config/site';
 ---
 
 <div class="flex flex-col relative flex-1">
@@ -17,7 +13,7 @@ const yearsOfExperience = new Date().getFullYear() - 2025;
         It is a tagline, not a section heading, so <p> is the honest element.
       */}
       <p class="text-[18px] md:text-[36px] text-right font-bold text-textLight">
-        React Native + Full Stack Developer
+        Full Stack Developer &amp; React Native
       </p>
       {/*
         The duplicate id="experience" that used to sit on these two spans (and on
@@ -25,10 +21,10 @@ const yearsOfExperience = new Date().getFullYear() - 2025;
         be unique. The ids were never referenced, so they are simply gone.
       */}
       <p class="text-xs hidden md:block md:text-lg text-right text-textDullest">
-        {yearsOfExperience}+ Years of development experience
+        {YEARS_OF_EXPERIENCE}+ Years of development experience
       </p>
       <p class="text-xs block md:hidden md:text-lg text-right text-textDullest">
-        {yearsOfExperience}+ Years of experience
+        {YEARS_OF_EXPERIENCE}+ Years of experience
       </p>
     </div>
     <hr

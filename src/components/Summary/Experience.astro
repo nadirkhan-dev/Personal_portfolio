@@ -1,8 +1,6 @@
 ---
-// Single computed value; the duplicate id="experience" that used to sit on the
-// span below is gone (that id already existed twice in HeaderSideText, making
-// three elements share one id — invalid HTML).
-const yearsOfExperience = new Date().getFullYear() - 2025;
+// Shared with the hero so the two can never disagree.
+import { YEARS_OF_EXPERIENCE } from '../../config/site';
 ---
 
 <section
@@ -21,8 +19,8 @@ const yearsOfExperience = new Date().getFullYear() - 2025;
       class="list-none p-0 m-0 max-w-none lg:max-w-[310px] text-textDullest text-[1rem] leading-[1.5em] mb-[40px]"
     >
       <li>Full Stack Web Development</li>
-      <li>Shipping Carrier Integrations</li>
-      <li>CMS Integration &amp; Workflows</li>
+      <li>FedEx &amp; UPS Carrier Integrations</li>
+      <li>Directus CMS Integration &amp; Workflows</li>
       <li>RESTful API Development</li>
       <li>Scalable Component Architecture</li>
       <li>Git and GitHub Collaboration</li>
@@ -40,10 +38,10 @@ const yearsOfExperience = new Date().getFullYear() - 2025;
     <ul
       class="list-none p-0 m-0 text-[30px] md:text-[50px] lg:text-[4rem] leading-[40px] md:leading-[60px] lg:leading-[80px] text-textLightPrimary"
     >
-      <li>{yearsOfExperience}+ years dev experience</li>
-      <li>Frontend / Full Stack Developer at Algotix.ai</li>
+      <li>{YEARS_OF_EXPERIENCE}+ years dev experience</li>
+      <li>Full Stack Developer at Algotix AI</li>
       <li>Jan 2025 - Present</li>
-      <li>Full Stack Web Application Delivery</li>
+      <li>Enterprise ERP &amp; Shipping Platform Delivery</li>
     </ul>
   </div>
 </section>
